@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup","logs:CreateLogStream","logs:PutLogEvents"],
+      "Resource": "*" },
+    { "Effect": "Allow",
+      "Action": ["ssm:GetParameter","ssm:PutParameter"],
+      "Resource": "arn:aws:ssm:REGION:ACCOUNT_ID:parameter/pnr/*" },
+    { "Effect": "Allow",
+      "Action": ["sns:Publish"],
+      "Resource": "arn:aws:sns:REGION:ACCOUNT_ID:pnr-updates" }
+  ]
+}
